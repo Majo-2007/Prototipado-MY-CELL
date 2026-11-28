@@ -1,0 +1,138 @@
+/* Ajustes visuales del prototipo MY CELL */
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  --canvas: #f3f5fa;
+  --sidebar: #101629;
+  --focus: #0072d4;
+}
+
+body { background: var(--canvas); }
+#sidebar, #drawer-panel { background: var(--sidebar); }
+#sidebar { border-right: 1px solid #252d43; }
+#sidebar nav button, #drawer-panel nav button { min-height: 43px; }
+#sidebar nav button.bg-violet, #drawer-panel nav button.bg-violet {
+  box-shadow: 0 5px 14px rgb(109 40 217 / 24%);
+}
+#header { box-shadow: 0 1px 2px rgb(16 22 41 / 4%); }
+#header select { min-height: 32px; }
+#main { min-width: 0; }
+#main h1 { text-wrap: balance; }
+#main table { width: 100%; }
+#main thead th { letter-spacing: .055em; }
+#main tbody tr:hover { background-color: #f8faff; }
+
+#login-form { background: #f9faff; }
+#login-form > div {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid #e0e6f2;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 16px 45px rgb(16 22 41 / 8%);
+}
+#login-hero {
+  background: radial-gradient(ellipse at 90% 12%, #273b78, transparent 52%), var(--sidebar);
+}
+#login-hero > .absolute { opacity: .46; }
+#login-hero h1 { text-wrap: balance; }
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+  #login-form { min-height: 100dvh; }
+}
+@media (max-width: 639px) {
+  #header select { max-width: 100%; }
+  #main h1 { line-height: 1.2; }
+}
+
+#app-shell.hidden, #login-screen.hidden { display: none; }
+
+@media (max-width: 639px) {
+  #main .p-5:has(> .flex > .min-w-0 > .truncate) { padding: .875rem; }
+  #main .p-5 > .flex:has(> .min-w-0 > .truncate) { gap: .375rem; }
+  #main .p-5 > .flex:has(> .min-w-0 > .truncate) > span {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  #main .p-5 > .flex > .min-w-0 > .truncate {
+    font-size: 1rem;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #main .p-5 > .flex > .min-w-0:has(> .truncate) > p:first-child {
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Selector compartido por el acceso y la cabecera */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.5rem;
+  min-width: 2.5rem;
+  padding: 0 .75rem;
+  border: 1px solid #dbe2f0;
+  border-radius: .65rem;
+  background: #fff;
+  color: #334262;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.theme-toggle:hover { background: #edf1fa; }
+.theme-sun, [data-theme="dark"] .theme-moon { display: none; }
+[data-theme="dark"] .theme-sun { display: inline; }
+.theme-access { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+
+@media (max-width: 639px) {
+  #header .theme-toggle { padding: 0 .55rem; }
+  #header .theme-caption { display: none; }
+}
+
+/* Tema oscuro */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #101523;
+  --sidebar: #0b1020;
+  --focus: #64bcff;
+  --surface: #1a2235;
+  --surface-raised: #26314a;
+  --line: #34415e;
+  --primary-text: #edf3ff;
+  --muted-text: #b4c1db;
+}
+[data-theme="dark"] body,
+[data-theme="dark"] .text-ink:not(.bg-cyan):not(.bg-amber-400) { color: var(--primary-text); }
+[data-theme="dark"] :is(.bg-white, #login-form > div) { background-color: var(--surface); }
+[data-theme="dark"] :is(.bg-soft, #login-form) { background-color: var(--canvas); }
+[data-theme="dark"] :is(.bg-slate-100, [class~="bg-violet-light/60"], [class~="bg-violet-light/70"], [class~="bg-violet-light/50"], .bg-violet-light) { background-color: #30264b; }
+[data-theme="dark"] :is(.bg-brand-light, [class~="bg-brand-light/40"]) { background-color: #1f3958; }
+[data-theme="dark"] .bg-cyan-light { background-color: #173848; }
+[data-theme="dark"] .bg-emerald-50 { background-color: #143c35; }
+[data-theme="dark"] .bg-amber-50 { background-color: #43331b; }
+[data-theme="dark"] .bg-red-50 { background-color: #482832; }
+[data-theme="dark"] :is(.text-slate-400, .text-slate-500, .text-slate-600) { color: var(--muted-text); }
+[data-theme="dark"] :is(.text-brand, .text-brand-dark) { color: #7cc6ff; }
+[data-theme="dark"] .text-violet { color: #c9afff; }
+[data-theme="dark"] [class~="text-[#0089A8]"] { color: #76e4f7; }
+[data-theme="dark"] :is(.text-red-600, .text-red-700, .text-red-800) { color: #ffc0c6; }
+[data-theme="dark"] :is(.text-emerald-500, .text-emerald-600, .text-emerald-700, .text-emerald-800) { color: #84e6bf; }
+[data-theme="dark"] :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900) { color: #ffd277; }
+[data-theme="dark"] :is(.border-slate-100, .border-slate-200, .border-slate-300, #login-form > div) { border-color: var(--line); }
+[data-theme="dark"] :is(input, textarea)::placeholder { color: #92a4c8; }
+[data-theme="dark"] select option { background: var(--surface); color: var(--primary-text); }
+[data-theme="dark"] #main tbody tr:hover,
+[data-theme="dark"] :is([class~="hover:bg-soft"], [class~="hover:bg-slate-100"]):hover { background-color: var(--surface-raised); }
+[data-theme="dark"] [class~="hover:text-ink"]:hover { color: var(--primary-text); }
+[data-theme="dark"] .theme-toggle {
+  background: var(--surface);
+  border-color: var(--line);
+  color: #ffe19a;
+}
+[data-theme="dark"] .theme-toggle:hover { background: var(--surface-raised); }

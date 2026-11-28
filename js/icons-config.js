@@ -1,0 +1,3 @@
+window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
